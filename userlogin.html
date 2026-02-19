@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>User Login | AbhiStatus</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg, #2563eb, #1e40af);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* CARD */
+.user-login-card{
+  background:rgba(255,255,255,0.95);
+  width:400px;
+  padding:35px 30px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* LOGO */
+.user-login-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.user-login-logo img{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+
+.user-login-logo span{
+  font-size:22px;
+  font-weight:700;
+}
+
+.user-login-logo span b{
+  color:#2563eb;
+}
+
+/* TEXT */
+.user-login-card h2{
+  text-align:center;
+  margin-bottom:6px;
+}
+
+.user-login-card p{
+  text-align:center;
+  color:#6b7280;
+  font-size:14px;
+  margin-bottom:24px;
+}
+
+/* FORM */
+.form-group{
+  margin-bottom:16px;
+}
+
+.form-group label{
+  font-size:14px;
+  font-weight:600;
+  display:block;
+  margin-bottom:6px;
+}
+
+.form-group input{
+  width:100%;
+  height:48px;
+  padding:0 14px;
+  border-radius:10px;
+  border:2px solid #e5e7eb;
+  font-size:15px;
+}
+
+.form-group input:focus{
+  outline:none;
+  border-color:#2563eb;
+}
+
+/* PASSWORD */
+.password-wrap{
+  position:relative;
+}
+
+.toggle-pass{
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  font-size:14px;
+  color:#2563eb;
+  font-weight:600;
+}
+
+/* BUTTON */
+.user-login-btn{
+  width:100%;
+  height:50px;
+  border:none;
+  border-radius:12px;
+  background:#2563eb;
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.user-login-btn:hover{
+  background:#1e40af;
+}
+
+/* FOOTER */
+.user-login-footer{
+  text-align:center;
+  margin-top:18px;
+  font-size:14px;
+}
+
+.user-login-footer a{
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* RESPONSIVE */
+@media(max-width:450px){
+  .user-login-card{
+    width:90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="user-login-card">
+
+  <div class="user-login-logo">
+    <img src="logo.png" alt="AbhiStatus">
+    <span>Abhi<b>Status</b></span>
+  </div>
+
+  <h2>User Login</h2>
+  <p>Login to view live tourist updates</p>
+
+  <form onsubmit="userLogin(event)">
+    <!-- EMAIL -->
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+    </div>
+
+    <!-- PASSWORD -->
+    <div class="form-group">
+      <label>Password</label>
+      <div class="password-wrap">
+        <input type="password" id="password" placeholder="Enter password" required>
+        <span class="toggle-pass" onclick="togglePassword()">Show</span>
+      </div>
+    </div>
+
+    <button class="user-login-btn" type="submit">Login</button>
+  </form>
+
+  <div class="user-login-footer">
+    Don’t have an account? <a href="usersignup.html">Sign Up</a>
+  </div>
+  <div class="user-login-footer">
+    Forgot password? <a href="forgot.html">Reset</a>
+  </div>
+
+</div>
+
+<script>
+function togglePassword(){
+  const pass = document.getElementById("password");
+  pass.type = pass.type === "password" ? "text" : "password";
+}
+</script>
+
+<script>
+function togglePassword(){
+  const pass = document.getElementById("password");
+  pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function userLogin(event){
+  event.preventDefault(); // stop page reload
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  // Get stored users
+  const users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // Find matching user
+  const validUser = users.find(
+    user => user.email === email && user.password === password
+  );
+
+  if(validUser){
+    // Save session
+    localStorage.setItem("loggedInUser", email);
+    localStorage.setItem("role", "user");
+
+    alert("Login successful!");
+    window.location.href = "index.html"; // home page
+  } else {
+    alert("Invalid email or password");
+  }
+}
+</script>
+
+
+</body>
+</html>

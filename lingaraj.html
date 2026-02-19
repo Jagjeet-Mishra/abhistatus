@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lingaraj Temple | AbhiStatus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body{
+  background:#f5f7fb;
+  color:#111;
+}
+
+/* HERO */
+.hero{
+  height:60vh;
+  background:url("lingaraj1.png") center/cover no-repeat;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  margin-bottom:20px;
+}
+
+
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.65),
+    rgba(0,0,0,0.85)
+  );
+  z-index:1;
+}
+
+
+
+.hero-content{
+  position:relative;
+  padding:40px;
+  color:#fff;
+  max-width:1200px;
+  z-index:2;
+}
+
+.hero h1{
+  font-size:44px;
+  font-weight:700;
+  color:#ffffff;
+  margin-bottom:6px;
+}
+
+.hero p{
+  font-size:18px;
+  color:#e5e7eb; /* soft white */
+}
+
+.hero h1,
+.hero p{
+  text-shadow:0 2px 8px rgba(0,0,0,0.5);
+}
+
+
+.status-pill{
+  margin-top:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#15803d;
+  color:#ffffff;
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:500;
+  box-shadow:0 6px 16px rgba(0,0,0,0.3);
+}
+
+
+
+/* STATUS BAR */
+.status-bar{
+  display:flex;
+  gap:16px;
+  padding:20px;
+  max-width:1200px;
+  margin:30px auto 30px; /* ❌ removed negative margin */
+}
+
+
+.status-item{
+  flex:1;
+  background:#fff;
+  padding:16px;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  font-size:15px;
+  text-align:center;
+}
+
+/* INFO CARDS */
+.info-grid{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.info-card{
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.info-card h3{
+  margin-bottom:10px;
+}
+
+.info-card p{
+  color:#555;
+  font-size:15px;
+  line-height:1.6;
+}
+
+/* NEARBY */
+.nearby{
+  max-width:1200px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+.nearby h2{
+  margin-bottom:16px;
+}
+
+.nearby-cards{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  padding-bottom:10px;
+}
+
+.nearby-cards::-webkit-scrollbar{
+  height:6px;
+}
+.nearby-cards::-webkit-scrollbar-thumb{
+  background:#ccc;
+  border-radius:10px;
+}
+
+.nearby-card{
+  min-width:240px;
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  text-decoration:none;
+  color:inherit;
+}
+
+.nearby-card img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+}
+
+.nearby-card div{
+  padding:12px;
+}
+
+.nearby-card h4{
+  margin-bottom:4px;
+}
+
+/* MAP */
+.map{
+  max-width:1200px;
+  margin:40px auto;
+  padding:0 20px;
+}
+
+.map iframe{
+  width:100%;
+  height:320px;
+  border-radius:16px;
+  border:none;
+}
+
+/* FOOTER */
+footer{
+  background:#0c1c2d;
+  color:#fff;
+  padding:20px;
+  text-align:center;
+  margin-top:60px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Lingaraj Temple</h1>
+    <p>BBSR, Odisha</p>
+    <div class="status-pill">🟢 Open • Updated 5 mins ago</div>
+  </div>
+</section>
+
+<!-- STATUS -->
+<div class="status-bar">
+  <div class="status-item">🟢 Open</div>
+  <div class="status-item">👥 Moderate Crowd</div>
+  <div class="status-item">🌤 36°C Partly Cloudy</div>
+  <div class="status-item">🔔 No Alerts</div>
+</div>
+
+<!-- INFO -->
+<section class="info-grid">
+  <div class="info-card">
+    <h3>Today's Timing</h3>
+    <p>
+      Opens: 5:00 AM<br>
+      Break: 1:00 PM – 3:00 PM<br>
+      Closes: 9:00 PM
+    </p>
+  </div>
+
+  <div class="info-card">
+    <h3>Entry Rules</h3>
+    <p>
+      Traditional wear required<br>
+      No mobile phones inside<br>
+      Follow queue system
+    </p>
+  </div>
+
+  <div class="info-card">
+    <h3>Crowd Level</h3>
+    <p>
+      Moderate<br>
+      Best Time: 3:00 AM – 6:00 AM
+    </p>
+  </div>
+
+  <div class="info-card">
+    <h3>Special Notice</h3>
+    <p>No major updates today</p>
+  </div>
+</section>
+
+<!-- NEARBY -->
+<section class="nearby">
+  <h2>Nearby Attractions</h2>
+
+  <div class="nearby-cards">
+    <a href="#" class="nearby-card">
+      <img src="dhauli.jpg">
+      <div>
+        <h4>Dhauli Santi Stupa</h4>
+        <p>Bhubaneswar, Odisha</p>
+      </div>
+    </a>
+
+    <a href="#" class="nearby-card">
+      <img src="udayagiri.jpg">
+      <div>
+        <h4>UdayaGiri</h4>
+        <p>Bhubaneswar, Odisha</p>
+      </div>
+    </a>
+    <a href="#" class="nearby-card">
+      <img src="nandan.jpg">
+      <div>
+        <h4>Nandankanan Zoo</h4>
+        <p>Bhubaneswar, Odisha</p>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.387963575574!2d85.8315886741509!3d20.238450981215332!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19a726c8ffc807%3A0x212845f89456a2cd!2sLingaraj%20Temple!5e0!3m2!1sen!2sin!4v1704300000000"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</section>
+
+
+<footer>
+  © 2026 AbhiStatus • Real-Time Tourist Info
+</footer>
+
+</body>
+</html>

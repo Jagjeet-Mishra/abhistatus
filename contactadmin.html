@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact Admin | AbhiStatus</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg, #2563eb, #1e40af);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* CARD */
+.contact-card{
+  background:rgba(255,255,255,0.95);
+  width:420px;
+  padding:35px 30px;
+  border-radius:18px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* LOGO */
+.contact-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.contact-logo img{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+
+.contact-logo span{
+  font-size:22px;
+  font-weight:700;
+}
+
+.contact-logo span b{
+  color:#2563eb;
+}
+
+/* TEXT */
+.contact-card h2{
+  text-align:center;
+  margin-bottom:6px;
+}
+
+.contact-card p{
+  text-align:center;
+  color:#6b7280;
+  font-size:14px;
+  margin-bottom:25px;
+}
+
+/* FORM */
+.form-group{
+  margin-bottom:16px;
+}
+
+.form-group label{
+  font-size:14px;
+  font-weight:600;
+  display:block;
+  margin-bottom:6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:2px solid #e5e7eb;
+  font-size:15px;
+  background:#fff;
+}
+
+.form-group textarea{
+  resize:none;
+  height:90px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  outline:none;
+  border-color:#2563eb;
+}
+
+/* BUTTON */
+.contact-btn{
+  width:100%;
+  height:50px;
+  border:none;
+  border-radius:12px;
+  background:#2563eb;
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.contact-btn:hover{
+  background:#1e40af;
+}
+
+/* FOOTER */
+.contact-footer{
+  text-align:center;
+  margin-top:18px;
+  font-size:14px;
+}
+
+.contact-footer a{
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* RESPONSIVE */
+@media(max-width:450px){
+  .contact-card{
+    width:90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contact-card">
+
+  <div class="contact-logo">
+    <img src="logo.png" alt="AbhiStatus">
+    <span>Abhi<b>Status</b></span>
+  </div>
+
+  <h2>Contact Admin</h2>
+  <p>Reach out for account or access issues</p>
+
+  <form>
+    <!-- AUTHORITY -->
+    <div class="form-group">
+      <label>Authority Name</label>
+      <select required>
+        <option value="">Select Authority</option>
+        <option>Jagannath Temple Administration</option>
+        <option>Puri Municipality</option>
+        <option>Odisha Tourism Department</option>
+        <option>Samaleswari Temple Trust</option>
+        <option>Lingaraj Temple Committee</option>
+      </select>
+    </div>
+
+    <!-- AUTHORITY ID -->
+    <div class="form-group">
+      <label>Authority ID / Username</label>
+      <input type="text" placeholder="Enter your Authority ID" required>
+    </div>
+
+    <!-- ISSUE -->
+    <div class="form-group">
+      <label>Issue Type</label>
+      <select required>
+        <option value="">Select Issue</option>
+        <option>Forgot Password</option>
+        <option>Account Not Approved</option>
+        <option>Login Problem</option>
+        <option>Access Request</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <!-- MESSAGE -->
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="Describe your issue briefly..." required></textarea>
+    </div>
+
+    <button class="contact-btn" type="submit">Send Request</button>
+  </form>
+
+  <div class="contact-footer">
+    Back to <a href="authlogin.html">Login</a>
+  </div>
+
+</div>
+
+</body>
+</html>

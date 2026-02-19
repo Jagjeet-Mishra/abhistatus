@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AbhiStatus | Authority Dashboard</title>
+
+  <style>
+    /* RESET */
+    * {
+      box-sizing: border-box;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #111;
+    }
+
+    /* HEADER */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+      color: #4f46e5;
+    }
+
+    /* LAYOUT */
+    main {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* CARD */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+      padding: 20px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    /* FORM */
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b82f6, #7c3aed);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ROW */
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* STATUS CARDS */
+    .status {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .status div {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+      font-size: 14px;
+    }
+
+    /* PREVIEW */
+    .preview-box {
+      border: 1px dashed #c7d2fe;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    
+
+    /* ALERTS */
+    .alert {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .info {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      .status {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>AbhiStatus · Authority Panel</h1>
+  <div>Authority Login</div>
+</header>
+
+<main>
+
+  <!-- FORM -->
+  <div class="card">
+    <h2>Update Location Data</h2>
+
+    <label>Select Location</label>
+    <select id="location">
+      <option>Jagannath Temple, Puri</option>
+      <option>Maa Tarini Temple, Ghatgaon</option>
+      <option>Samaleswari Temple, Sambalpur</option>
+    </select>
+
+    <div class="row">
+      <div>
+        <label>Open Status</label>
+        <select id="openStatus">
+          <option>Open</option>
+          <option>Closed</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Crowd Level</label>
+        <select id="crowd">
+          <option>Low</option>
+          <option selected>Moderate</option>
+          <option>High</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Weather</label>
+        <input id="weather" placeholder="32°C Partly Cloudy" />
+      </div>
+
+      <div>
+        <label>Alert Status</label>
+        <select id="alertStatus">
+          <option>No Alerts</option>
+          <option>Alert Active</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Today's Timing</label>
+    <textarea id="timing"></textarea>
+
+    <label>Entry Rules</label>
+    <textarea id="rules"></textarea>
+
+    <label>Best Visiting Time</label>
+    <input id="bestTime" />
+
+    <label>Special Notice / Alert</label>
+    <textarea id="notice"></textarea>
+
+    <label>Alert Type</label>
+    <select id="alertType">
+      <option value="info">Info</option>
+      <option value="warning">Warning</option>
+      <option value="danger">Urgent</option>
+    </select>
+
+    <button onclick="publish()">Publish Update</button>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="card">
+    <h2>User View Preview</h2>
+
+    <div class="status">
+      <div id="pStatus">Open</div>
+      <div id="pCrowd">Moderate Crowd</div>
+      <div id="pWeather">--</div>
+      <div id="pAlert">No Alerts</div>
+    </div>
+
+    <div class="preview-box">
+      <h3 id="pLocation">Location</h3>
+      <p><strong>Today's Timing</strong><br><span id="pTiming"></span></p>
+      <p><strong>Entry Rules</strong><br><span id="pRules"></span></p>
+      <p><strong>Crowd Level</strong><br><span id="pCrowdDetail"></span></p>
+      <div id="pNotice" class="alert info"></div>
+    </div>
+
+    <button onclick="uploadData()" id="uploadBtn">
+      Upload / Save Update
+    </button>
+
+  </div>
+
+</main>
+
+<script>
+function publish() {
+  const locationEl = document.getElementById("location");
+  const openStatusEl = document.getElementById("openStatus");
+  const crowdEl = document.getElementById("crowd");
+  const weatherEl = document.getElementById("weather");
+  const alertStatusEl = document.getElementById("alertStatus");
+  const timingEl = document.getElementById("timing");
+  const rulesEl = document.getElementById("rules");
+  const bestTimeEl = document.getElementById("bestTime");
+  const noticeEl = document.getElementById("notice");
+  const alertTypeEl = document.getElementById("alertType");
+
+  document.getElementById("pLocation").innerText = locationEl.value;
+  document.getElementById("pStatus").innerText = openStatusEl.value;
+  document.getElementById("pCrowd").innerText = crowdEl.value + " Crowd";
+  document.getElementById("pWeather").innerText = weatherEl.value || "--";
+  document.getElementById("pAlert").innerText = alertStatusEl.value;
+  document.getElementById("pTiming").innerText = timingEl.value;
+  document.getElementById("pRules").innerText = rulesEl.value;
+  document.getElementById("pCrowdDetail").innerText =
+    crowdEl.value + " | Best Time: " + bestTimeEl.value;
+
+  const pNotice = document.getElementById("pNotice");
+  pNotice.innerText = noticeEl.value || "No major updates today";
+  pNotice.className = "alert " + alertTypeEl.value;
+}
+
+function uploadData() {
+  alert("Data uploaded successfully!");
+}
+</script>
+
+</body>
+</html>

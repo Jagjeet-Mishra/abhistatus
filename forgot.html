@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Forgot Password | AbhiStatus</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg, #2563eb, #1e40af);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* CARD */
+.forgot-card{
+  background:rgba(255,255,255,0.95);
+  width:400px;
+  padding:35px 30px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* LOGO */
+.forgot-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.forgot-logo img{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+
+.forgot-logo span{
+  font-size:22px;
+  font-weight:700;
+}
+
+.forgot-logo span b{
+  color:#2563eb;
+}
+
+/* TEXT */
+.forgot-card h2{
+  text-align:center;
+  margin-bottom:6px;
+}
+
+.forgot-card p{
+  text-align:center;
+  color:#6b7280;
+  font-size:14px;
+  margin-bottom:24px;
+}
+
+/* FORM */
+.form-group{
+  margin-bottom:18px;
+}
+
+.form-group label{
+  font-size:14px;
+  font-weight:600;
+  display:block;
+  margin-bottom:6px;
+}
+
+.form-group input{
+  width:100%;
+  height:48px;
+  padding:0 14px;
+  border-radius:10px;
+  border:2px solid #e5e7eb;
+  font-size:15px;
+}
+
+.form-group input:focus{
+  outline:none;
+  border-color:#2563eb;
+}
+
+/* BUTTON */
+.forgot-btn{
+  width:100%;
+  height:50px;
+  border:none;
+  border-radius:12px;
+  background:#2563eb;
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.forgot-btn:hover{
+  background:#1e40af;
+}
+
+/* FOOTER */
+.forgot-footer{
+  text-align:center;
+  margin-top:18px;
+  font-size:14px;
+}
+
+.forgot-footer a{
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* RESPONSIVE */
+@media(max-width:450px){
+  .forgot-card{
+    width:90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="forgot-card">
+
+  <div class="forgot-logo">
+    <img src="logo.png" alt="AbhiStatus">
+    <span>Abhi<b>Status</b></span>
+  </div>
+
+  <h2>Forgot Password</h2>
+  <p>Enter your registered email to reset password</p>
+
+  <form>
+    <!-- EMAIL -->
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter your registered email" required>
+    </div>
+
+    <button class="forgot-btn" type="submit">Send Reset Link</button>
+  </form>
+
+  <div class="forgot-footer">
+    Back to <a href="userlogin.html">Login</a>
+  </div>
+
+</div>
+
+</body>
+</html>

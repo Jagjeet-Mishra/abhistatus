@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AbhiStatus | Real-Time Tourist Spot Status</title>
+
+<style>
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body{
+  background:#f5f7fb;
+  color:#1f2937;
+}
+
+/* ================= WRAPPER ================= */
+.hero-wrapper{
+  position:relative;
+  background:url('webimg2.jpg') center 25% / cover no-repeat;
+}
+
+/* blur overlay */
+.hero-wrapper::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  backdrop-filter: blur(6px);
+  background:rgba(255,255,255,0.15);
+  z-index:0;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:relative;
+  z-index:2;
+  padding:16px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:transparent;
+}
+
+/* LOGO */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:22px;
+  font-weight:700;
+}
+
+.logo img{
+  height:40px;
+  width:40px;
+  border-radius:50%;
+  border:2px solid #2563eb;
+}
+
+.logo span{ color:#000; }
+.logo span b{ color:#2563eb; }
+
+/* NAV */
+nav{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+nav a{
+  margin:0 15px;
+  text-decoration:none;
+  color:#111827;
+  font-weight:500;
+}
+
+nav a:hover{
+  color:#2563eb;
+}
+
+/* LOGIN */
+.btn-login{
+  padding:8px 18px;
+  border-radius:8px;
+  border:2px solid #fff;
+  background:#2563eb;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+
+.btn-login:hover{
+  background:#1e40af;
+}
+
+/* ================= HERO ================= */
+.hero{
+  position:relative;
+  z-index:1;
+  padding:60px 50px 40px;
+  min-height:50vh;
+}
+
+.hero .container{
+  max-width:600px;
+  padding-left:50px;
+}
+
+.hero h1{
+  font-size:36px;
+  margin-bottom:16px;
+}
+
+.hero h1 span{
+  color:#2563eb;
+}
+
+.hero p{
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:25px;
+}
+
+/* ================= SEARCH ================= */
+.search-box{
+  display:flex;
+  align-items:center;
+  max-width:560px;
+}
+
+.search-box input{
+  height:52px;
+  flex:1;
+  padding:0 15px;
+  font-size:16px;
+  border:2px solid #2563eb;
+  border-right:none;
+  border-radius:10px 0 0 10px;
+}
+
+.search-btn{
+  height:52px;
+  padding:0 22px;
+  background:#2563eb;
+  color:#fff;
+  border:2px solid #2563eb;
+  border-left:none;
+  border-radius:0 10px 10px 0;
+  cursor:pointer;
+}
+
+.search-btn:hover{
+  background:#1e40af;
+}
+
+/* LOCATION BUTTON */
+.loc-btn{
+  margin-left:14px;
+  width:52px;
+  height:52px;
+  background:#ffffff;
+  border:2px solid #e5e7eb;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:#2563eb;
+  transition:all 0.25s ease;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.loc-btn:hover{
+  background:#2563eb;
+  color:#ffffff;
+  border-color:#2563eb;
+  transform:translateY(-1px);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  header{ padding:16px 20px; }
+  nav{ display:none; }
+  .hero{ padding:40px 20px; }
+  .hero .container{ padding-left:0; }
+  .hero h1{ font-size:30px; }
+}
+
+
+/* BUTTONS ON HERO IMAGE */
+
+
+/* ================= QUICK ACTIONS BELOW HERO ================= */
+.quick-actions{
+  background:#c0c2c5;
+  padding:40px 20px;
+}
+
+.actions-container{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.action-card{
+  background:#ffffff;
+  border-radius:16px;
+  padding:24px 16px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+  transition:0.25s ease;
+  cursor:pointer;
+}
+
+.action-card img{
+  width:42px;
+  margin-bottom:12px;
+}
+
+.action-card p{
+  font-weight:600;
+  font-size:15px;
+  color:#1f2937;
+}
+
+.action-card:hover{
+  transform:translateY(-5px);
+}
+
+.action-link{
+  text-decoration:none;
+  color:inherit;
+  width:100%;
+}
+
+.action-link{
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .actions-container{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:480px){
+  .actions-container{
+    grid-template-columns:1fr;
+  }
+}
+
+
+/* ================= LOCATIONS ================= */
+.locations{
+  padding:60px 40px;
+  background:#f5f7fb;
+}
+
+.locations h1{
+  font-size:26px;
+  margin-bottom:30px;
+  color:#1f2937;
+  text-align:center;
+}
+
+.location-cards a{
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* HORIZONTAL SCROLL */
+.location-cards{
+  display:flex;
+  gap:24px;
+  overflow-x:auto;
+  padding-bottom:10px;
+  scroll-behavior:smooth;
+}
+
+/* Hide scrollbar (optional, looks cleaner) */
+.location-cards::-webkit-scrollbar{
+  height:8px;
+}
+.location-cards::-webkit-scrollbar-thumb{
+  background:#d1d5db;
+  border-radius:10px;
+}
+
+/* CARD */
+.location-card{
+  min-width:260px;   /* IMPORTANT for horizontal scroll */
+  background:#ffffff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+  transition:0.25s ease;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+.location-card:hover{
+  transform:translateY(-6px);
+}
+
+/* IMAGE */
+.location-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+/* TEXT */
+.location-info{
+  padding:16px;
+}
+
+.location-info h3{
+  font-size:17px;
+  margin-bottom:6px;
+}
+
+.location-info p{
+  font-size:14px;
+  color:#6b7280;
+}
+
+
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .location-cards{
+    grid-template-columns:repeat(2, 1fr);
+  }
+}
+
+@media(max-width:520px){
+  .location-cards{
+    grid-template-columns:1fr;
+  }
+}
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="hero-wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="AbhiStatus Logo">
+      <span>Abhi<b>Status</b></span>
+    </div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Explore</a>
+      <a href="#">How it Works</a>
+    </nav>
+
+    <button class="btn-login" onclick="location.href='selectrole.html'">Login</button>
+
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Jaane se pehle,<br><span>Abhi ka Status</span></h1>
+      <p>Real-time information of tourist places, verified by local authorities.</p>
+
+      <div class="search-box">
+        <input id="placeInput" type="text" placeholder="Search place (e.g. Jagannath Temple)">
+        <button class="search-btn">Search</button>
+
+        <button class="loc-btn" title="Use my location">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+
+<!-- QUICK ACTION BUTTONS -->
+<section class="quick-actions">
+  <div class="actions-container">
+
+    <a href="live.html" class="location-link">
+      <div class="action-card">
+        <img src="liveicon.png" alt="">
+        <p>Live Status Update</p>
+      </div>
+    </a>
+
+    <a href="time.html" class="location-link">
+      <div class="action-card">
+        <img src="timeicon.png" alt="">
+        <p>Today's Timing</p>
+      </div>
+    </a>
+
+    <a href="rule.html" class="location-link">
+      <div class="action-card">
+        <img src="ruleicon.png" alt="">
+        <p>Entry Rules & Info</p>
+      </div>
+    </a>
+
+    <a href="nearby.html" class="location-link">
+      <div class="action-card">
+        <img src="nearbyicon.png" alt="">
+        <p>Nearby Attractions</p>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+<!-- LOCATIONS SECTION -->
+<section class="locations">
+  <h1>Popular Locations</h1>
+
+  <div class="location-cards">
+
+    <a href="jagannath.html" class="location-link">
+      <div class="location-card">
+        <img src="jaga.jpg" alt="Jagannath Temple">
+        <div class="location-info">
+          <h3>Jagannath Temple</h3>
+          <p>Puri, Odisha</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="suntemple.html" class="location-link">
+      <div class="location-card">
+        <img src="suntemple.jpg" alt="Konark Sun Temple">
+        <div class="location-info">
+          <h3>Konark Sun Temple</h3>
+          <p>Konark, Odisha</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="lingaraj.html" class="location-link">
+      <div class="location-card">
+        <img src="lingaraj.jpg" alt="Lingaraj Temple">
+        <div class="location-info">
+          <h3>Lingaraj Temple</h3>
+          <p>BBSR, Odisha</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="tarini.html" class="location-link">
+      <div class="location-card">
+        <img src="Tarini.jpg" alt="Tarini Temple">
+        <div class="location-info">
+          <h3>Maa Tarini Temple</h3>
+          <p>Ghatagaan, Odisha</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="samaleswari.html" class="location-link">
+      <div class="location-card">
+        <img src="Samaleswari.jpg" alt="Samaleswari Temple">
+        <div class="location-info">
+          <h3>Maa Samaleswari Temple</h3>
+          <p>Sambalpur, Odisha</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="ram.html" class="location-link">
+      <div class="location-card">
+        <img src="ram.jpg" alt="Shree Ram Temple">
+        <div class="location-info">
+          <h3>Shree Ram Temple</h3>
+          <p>Nayagarh, Odisha</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="mangala.html" class="location-link">
+      <div class="location-card">
+        <img src="Mangala.jpg" alt="Maa Mangala Temple">
+        <div class="location-info">
+          <h3>Maa Mangala Temple</h3>
+          <p>Kakatpur, Odisha</p>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+
+<script>
+const locBtn = document.querySelector('.loc-btn');
+const input = document.getElementById('placeInput');
+
+// SAVE ORIGINAL ICON (SVG)
+const originalIcon = locBtn.innerHTML;
+
+locBtn.addEventListener('click', () => {
+  if (!navigator.geolocation) {
+    alert("Geolocation is not supported by your browser");
+    return;
+  }
+
+  // Show loading without destroying SVG permanently
+  locBtn.innerHTML = "⏳";
+
+  navigator.geolocation.getCurrentPosition(
+    async (position) => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+        );
+        const data = await res.json();
+        const address = data.address || {};
+
+        const city =
+          address.city ||
+          address.town ||
+          address.village ||
+          address.county ||
+          "";
+
+        const state = address.state || "";
+        const country = address.country || "";
+
+        input.value = `${city}, ${state}, ${country}`;
+      } catch (err) {
+        alert("Unable to fetch address");
+      }
+
+      // RESTORE ORIGINAL SVG ICON
+      locBtn.innerHTML = originalIcon;
+    },
+    () => {
+      alert("Location permission denied");
+      locBtn.innerHTML = originalIcon;
+    }
+  );
+});
+</script>
+
+</body>
+</html>

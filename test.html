@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>User Login | AbhiStatus</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg, #2563eb, #1e40af);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.user-login-card{
+  background:#fff;
+  width:400px;
+  padding:35px 30px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+.user-login-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.user-login-logo span{
+  font-size:22px;
+  font-weight:700;
+}
+
+.user-login-logo span b{
+  color:#2563eb;
+}
+
+h2{
+  text-align:center;
+}
+
+p{
+  text-align:center;
+  color:#6b7280;
+  margin-bottom:20px;
+}
+
+.form-group{
+  margin-bottom:16px;
+}
+
+label{
+  font-weight:600;
+  font-size:14px;
+}
+
+input{
+  width:100%;
+  height:48px;
+  padding:0 14px;
+  border-radius:10px;
+  border:2px solid #e5e7eb;
+  font-size:15px;
+}
+
+input:focus{
+  outline:none;
+  border-color:#2563eb;
+}
+
+.password-wrap{
+  position:relative;
+}
+
+.toggle-pass{
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  color:#2563eb;
+  font-weight:600;
+}
+
+button{
+  width:100%;
+  height:50px;
+  background:#2563eb;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#1e40af;
+}
+
+.footer{
+  text-align:center;
+  margin-top:15px;
+  font-size:14px;
+}
+
+.footer a{
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.error{
+  color:red;
+  text-align:center;
+  margin-top:10px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="user-login-card">
+
+  <div class="user-login-logo">
+    <span>Abhi<b>Status</b></span>
+  </div>
+
+  <h2>User Login</h2>
+  <p>Login to view live tourist updates</p>
+
+  <form onsubmit="loginUser(event)">
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="email" required>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <div class="password-wrap">
+        <input type="password" id="password" required>
+        <span class="toggle-pass" onclick="togglePassword()">Show</span>
+      </div>
+    </div>
+
+    <button type="submit">Login</button>
+    <div class="error" id="errorMsg"></div>
+  </form>
+
+  <div class="footer">
+    Forgot password? <a href="forgot.html">Reset</a>
+  </div>
+
+</div>
+
+<script>
+function togglePassword(){
+  const pass = document.getElementById("password");
+  pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function loginUser(e){
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  const error = document.getElementById("errorMsg");
+
+  // HARD-CODED USER
+  const validEmail = "user@abhistatus.com";
+  const validPassword = "123456";
+
+  if(email === validEmail && password === validPassword){
+    window.location.href = "user-dashboard.html";
+  } else {
+    error.innerText = "Invalid email or password";
+  }
+}
+</script>
+
+</body>
+</html>
